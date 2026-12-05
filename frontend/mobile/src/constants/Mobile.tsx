@@ -1,8 +1,10 @@
-import { useWindowDimensions } from "react-native";
+import { Dimensions } from "react-native";
 
-const MOBILE = {
-  width: useWindowDimensions().width,
-  height: useWindowDimensions().height,
-};
+export default function MOBILE() {
+  const data = {
+    width: Dimensions.get("screen").width,
+    height: Dimensions.get("screen").height,
+  };
 
-export default MOBILE;
+  return data;
+}

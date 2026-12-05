@@ -4,9 +4,8 @@
 
 ## Pour la personne 2
 
-- Button : [ x ]
-- Categories
-- categoryItem
-- Hero
-- Card
-- Dropdown
+- Button : [x]
+- Categories : [x]
+- categoryItem : [x]
+- Hero : [x]
+- Card : [x]
