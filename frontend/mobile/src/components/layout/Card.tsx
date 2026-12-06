@@ -1,7 +1,8 @@
-import MOBILE from "@/constants/Mobile";
+import { colors } from "@/constants/theme";
+import type { ImageSource } from "expo-image";
 import { Image, ImageBackground } from "expo-image";
 import { Heart, Plus, Save } from "lucide-react-native";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import Button from "../ui/Button";
 
 /**
@@ -12,12 +13,13 @@ import Button from "../ui/Button";
  * - Mode "list" (card={false}) : ligne horizontale avec image de fond, titre, prix et actions.
  *
  * Props:
- * - imagesrc: string | { uri: string }
- *   Source de l'image (chemin local importé ou objet URI distant).
+ * - imagesrc: ImageSource | string | number
+ *   Source de l'image : objet `ImageSource`, URL distante ou ressource locale
+ *   issue de `require(...)`.
  * - title: string
  *   Titre affiché (tronqué sur une ligne si trop long).
  * - price?: string | number
- *   Prix affiché. Si absent, "unknown" est affiché.
+ *   Prix affiché. Si absent, "N/A" est affiché.
  * - card: boolean
  *   Détermine le layout. true => carte verticale, false => ligne liste.
  * - saveAction?: () => void
@@ -26,6 +28,11 @@ import Button from "../ui/Button";
  *   Callback appelé au clic sur le bouton "Plus/Ajouter".
  * - favoriteAction?: () => void
  *   Callback appelé au clic sur le bouton "Heart/Favori".
+ *
+ * Remarques:
+ * - Le mode liste prend toute la largeur du conteneur (il s'adapte au padding).
+ * - Le mode carte garde une largeur fixe, ce qui permet de faire défiler
+ *   horizontalement un nombre illimité de cartes.
  *
  * Exemple d'utilisation:
  * <Card
@@ -39,7 +46,7 @@ import Button from "../ui/Button";
  * />
  */
 interface Props {
-  imagesrc: string | { uri: string };
+  imagesrc: ImageSource | string | number;
   title: string;
   price?: string | number;
   card: boolean;
@@ -56,11 +63,14 @@ export default function Card({
   addAction,
   favoriteAction,
 }: Props) {
+  const { width } = useWindowDimensions();
+  const cardWidth = width / 2.3;
+
   return (
     <ImageBackground
       source={imagesrc}
       imageStyle={[card ? style.cardBgImage : style.listBgImage]}
-      style={[card ? style.card : style.list]}
+      style={card ? [style.card, { width: cardWidth }] : style.list}
     >
       {card && <Image source={imagesrc} style={[style.cardImage]}></Image>}
       <View style={[card ? style.cardBox : style.listBox]}>
@@ -73,8 +83,8 @@ export default function Card({
             {title}
           </Text>
           {
-            <Text style={[-card ? style.cardTextPrice : style.listTextPrice]}>
-              {price ?? "unknown"}
+            <Text style={[card ? style.cardTextPrice : style.listTextPrice]}>
+              {price ?? "N/A"}
             </Text>
           }
         </View>
@@ -87,8 +97,10 @@ export default function Card({
           <Button
             pressEvent={addAction}
             title={<Plus></Plus>}
-            // variant="transparent"
-            customStyle={[style.cardButton, card ? style.cardPlusIcon : ""]}
+            // variant="accent"
+            customStyle={
+              card ? [style.cardButton, style.cardPlusIcon] : style.listButton
+            }
           ></Button>
           <Button
             pressEvent={favoriteAction}
@@ -101,13 +113,13 @@ export default function Card({
   );
 }
 
-const mobile = MOBILE();
 const style = StyleSheet.create({
   // ====================== CARD
   card: {
     borderWidth: 1,
-    width: mobile.width / 2.3,
-    margin: 10,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    marginVertical: 10,
     // borderRadius: 10,
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
@@ -157,6 +169,8 @@ const style = StyleSheet.create({
     width: 35,
     height: 35,
     borderWidth: 1,
+    borderColor: colors.borderLight,
+    backgroundColor: colors.surfaceMuted,
     borderRadius: "100%",
   },
   cardPlusIcon: {
@@ -166,9 +180,9 @@ const style = StyleSheet.create({
   // ============== LIST
   list: {
     borderWidth: 1,
-    width: mobile.width / 1.05,
+    width: "100%",
     height: 50,
-    margin: 10,
+    marginVertical: 10,
     padding: 10,
     alignSelf: "center",
     borderRadius: 10,
@@ -186,39 +200,38 @@ const style = StyleSheet.create({
     borderRadius: 10,
   },
   listBox: {
-    // marginInline: 10,
-    // marginBlock: 5,
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "100%",
-    // backgroundColor: "purple",
-    height: "90%",
-  },
-  listActionBox: {
-    width: 140,
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginInline: 10,
-    // marginBlock: 10,
+    width: "100%",
+    gap: 10,
+    height: "90%",
+  },
+  listActionBox: {
+    display: "flex",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 8,
+    flexShrink: 0,
   },
   listButton: {
     width: 30,
     height: 30,
     borderWidth: 1,
+    borderColor: colors.borderLight,
+    backgroundColor: colors.semiTransparent,
     borderRadius: "100%",
   },
-  listPlusIcon: {},
   listTextTitle: {
-    color: "white",
+    color: colors.textOnDark,
     fontWeight: "bold",
     fontSize: 20,
-    width: 120,
+    flexShrink: 1,
   },
   listTextPrice: {
-    color: "white",
+    color: colors.textOnDark,
     opacity: 0.9,
     fontSize: 14,
   },
@@ -228,8 +241,7 @@ const style = StyleSheet.create({
     justifyContent: "space-between",
     gap: 12,
     alignItems: "center",
-    // marginInline: 10,
-    // marginBlock: 10,
-    // width: 100,
+    flex: 1,
+    minWidth: 0,
   },
 });

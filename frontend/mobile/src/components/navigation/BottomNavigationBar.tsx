@@ -1,3 +1,4 @@
+import { colors } from "@/constants/theme";
 import React from "react";
 import {
   View,
@@ -6,6 +7,22 @@ import {
   StyleSheet,
 } from "react-native";
 
+/**
+ * BottomNavigationBar
+ *
+ * Barre de navigation fixée en bas de l'écran, composée d'onglets
+ * (icône + libellé). L'onglet actif est mis en évidence.
+ *
+ * Props:
+ * - activeTab: TabName
+ *   Nom de l'onglet actuellement actif.
+ * - onTabPress: (tab: TabName) => void
+ *   Callback appelé quand l'utilisateur appuie sur un onglet.
+ *
+ * Remarques:
+ * - Les onglets affichés sont définis dans la constante `tabs`
+ *   (Accueil, Explorer, Panier, Profil).
+ */
 type TabName =
   | "Accueil"
   | "Explorer"
@@ -70,9 +87,9 @@ export default function BottomNavigationBar({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: "#E8E4DC",
+    borderTopColor: colors.borderNav,
     paddingVertical: 12,
     paddingHorizontal: 8,
     justifyContent: "space-around",
@@ -87,17 +104,17 @@ const styles = StyleSheet.create({
 
   icon: {
     fontSize: 24,
-    color: "#888888",
+    color: colors.textSubtle,
   },
 
   label: {
     fontSize: 12,
     marginTop: 4,
-    color: "#888888",
+    color: colors.textSubtle,
   },
 
   activeText: {
-    color: "#9A8038",
+    color: colors.goldText,
     fontWeight: "700",
   },
 });

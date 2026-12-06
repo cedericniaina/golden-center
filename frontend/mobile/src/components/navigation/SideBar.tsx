@@ -1,4 +1,22 @@
-
+/**
+ * SideBar
+ *
+ * Menu latéral (drawer) affiché en overlay par-dessus l'écran.
+ * Il contient le logo, les liens de navigation et se ferme au clic sur
+ * la croix ou sur le fond sombre.
+ *
+ * Props:
+ * - visible: boolean
+ *   Affiche ou masque le menu.
+ * - onClose: () => void
+ *   Appelé pour fermer le menu.
+ * - onNavigate: (screen: string) => void
+ *   Appelé avec le nom de l'écran sélectionné, puis ferme le menu.
+ *
+ * Remarques:
+ * - Retourne `null` quand `visible` est false.
+ */
+import { colors } from "@/constants/theme";
 import React from "react";
 import {
   View,
@@ -91,14 +109,14 @@ const styles = StyleSheet.create({
   sidebar: {
     width: 270,
     maxWidth: "80%",
-    backgroundColor: "#171717",
+    backgroundColor: colors.text,
     padding: 20,
     paddingTop: 50,
   },
 
   backdrop: {
     flex: 1,
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: colors.overlay,
   },
 
   header: {
@@ -112,26 +130,26 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: "#D8C36B",
+    backgroundColor: colors.gold,
     alignItems: "center",
     justifyContent: "center",
   },
 
   logoText: {
-    color: "#171717",
+    color: colors.text,
     fontWeight: "bold",
     fontSize: 16,
   },
 
   brand: {
-    color: "#FFFFFF",
+    color: colors.textOnDark,
     fontSize: 16,
     fontWeight: "bold",
     flex: 1,
   },
 
   close: {
-    color: "#FFFFFF",
+    color: colors.textOnDark,
     fontSize: 22,
   },
 
@@ -143,13 +161,13 @@ const styles = StyleSheet.create({
   },
 
   icon: {
-    color: "#D8C36B",
+    color: colors.gold,
     fontSize: 22,
     width: 28,
   },
 
   menuText: {
-    color: "#FFFFFF",
+    color: colors.textOnDark,
     fontSize: 16,
   },
 });

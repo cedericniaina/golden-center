@@ -1,8 +1,9 @@
 import Button from "@/components/ui/Button";
-import MOBILE from "@/constants/Mobile";
+import { colors } from "@/constants/theme";
 import { ImageBackground } from "expo-image";
+import type { ImageSource } from "expo-image";
 import { ArrowRight } from "lucide-react-native";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, useWindowDimensions, View } from "react-native";
 
 /**
  * Hero
@@ -11,17 +12,19 @@ import { StyleSheet, Text, View } from "react-native";
  * et un bouton d'appel à l'action ("Voir l'offre").
  *
  * Props:
- * - imagesrc: string | { uri: string }
- *   Source de l'image de fond (locale ou distante).
+ * - imagesrc: ImageSource | string | number
+ *   Source de l'image de fond : objet `ImageSource`, URL distante ou ressource
+ *   locale issue de `require(...)`.
  * - title: string
  *   Titre principal affiché sur la bannière (1 ligne max).
  * - description?: string
  *   Texte descriptif optionnel (2 lignes max).
  * - btnAction?: () => void
- *   Callback prévu pour l'action du bouton CTA (actuellement non branché dans le composant).
+ *   Callback appelé au clic sur le bouton d'appel à l'action.
  *
  * Remarques:
- * - La largeur/hauteur sont calculées à partir de `MOBILE()`.
+ * - La largeur est calculée en temps réel via `useWindowDimensions()`
+ *   (cohérent avec `Card`, et réactif à la rotation de l'écran).
  * - Le bouton "Voir l'offre" est affiché en bas à droite de la bannière.
  *
  * Exemple d'utilisation:
@@ -33,19 +36,26 @@ import { StyleSheet, Text, View } from "react-native";
  * />
  */
 interface Props {
-  imagesrc: string | { uri: string };
+  imagesrc: ImageSource | string | number;
   title: string;
   description?: string;
   btnAction?: () => void;
 }
 
-export default function Hero({ imagesrc, title, description }: Props) {
+export default function Hero({
+  imagesrc,
+  title,
+  description,
+  btnAction,
+}: Props) {
+  const { width } = useWindowDimensions();
+
   return (
     <View style={style.heroBox}>
       <ImageBackground
         source={imagesrc}
         imageStyle={style.heroImage}
-        style={style.hero}
+        style={[style.hero, { width: width / 1.1 }]}
         cachePolicy="memory-disk"
         alt="Hero Image"
       >
@@ -59,11 +69,12 @@ export default function Hero({ imagesrc, title, description }: Props) {
                   ellipsizeMode="tail"
                   style={style.heroBtnText}
                 >
-                  Voir l'offre
+                  {"Voir l'offre"}
                 </Text>
                 <ArrowRight></ArrowRight>
               </View>
             }
+            pressEvent={btnAction}
           ></Button>
         </View>
         <View>
@@ -85,16 +96,15 @@ export default function Hero({ imagesrc, title, description }: Props) {
   );
 }
 
-const mobile = MOBILE();
 const style = StyleSheet.create({
   heroBox: {
-    width: mobile.width,
+    width: "100%",
     // backgroundColor: "purple",
     paddingBlock: 6,
+    // backgroundColor: "purple",
   },
   hero: {
     margin: "auto",
-    width: mobile.width / 1.1,
     height: 250,
     borderRadius: 10,
     padding: 10,
@@ -125,12 +135,12 @@ const style = StyleSheet.create({
     maxWidth: 180,
     textTransform: "uppercase",
     fontWeight: "bold",
-    color: "white",
+    color: colors.textOnDark,
     fontSize: 24,
   },
   heroDescription: {
     maxWidth: 180,
-    color: "white",
+    color: colors.textOnDark,
     opacity: 0.8,
     fontSize: 12,
   },

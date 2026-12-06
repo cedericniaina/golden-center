@@ -1,3 +1,4 @@
+import { colors } from "@/constants/theme";
 import React, { useState } from "react";
 import {
   View,
@@ -6,6 +7,23 @@ import {
   StyleSheet,
 } from "react-native";
 
+/**
+ * Search
+ *
+ * Barre de recherche composée d'un champ texte et d'un bouton de filtres.
+ * La saisie est contrôlée en interne et remontée via `onSearch`.
+ *
+ * Props:
+ * - placeholder?: string
+ *   Texte d'aide du champ (par défaut "Rechercher un produit...").
+ * - onSearch?: (text: string) => void
+ *   Callback appelé à chaque modification du texte.
+ * - onFilterPress?: () => void
+ *   Callback appelé au clic sur le bouton filtres.
+ *
+ * Exemple d'utilisation:
+ * <Search onSearch={(text) => console.log(text)} onFilterPress={openFilters} />
+ */
 interface SearchProps {
   placeholder?: string;
   onSearch?: (text: string) => void;
@@ -30,7 +48,7 @@ export default function Search({
         <TextInput
           style={styles.input}
           placeholder={placeholder}
-          placeholderTextColor="#888888"
+          placeholderTextColor={colors.textSubtle}
           value={query}
           onChangeText={handleChange}
           returnKeyType="search"
@@ -64,9 +82,9 @@ const styles = StyleSheet.create({
 
   searchBox: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: "#E6E0D5",
+    borderColor: colors.borderSearch,
     borderRadius: 12,
     paddingHorizontal: 14,
   },
@@ -74,13 +92,13 @@ const styles = StyleSheet.create({
   input: {
     height: 48,
     fontSize: 15,
-    color: "#171717",
+    color: colors.text,
   },
 
   filterButton: {
     width: 48,
     height: 48,
-    backgroundColor: "#D8C36B",
+    backgroundColor: colors.gold,
     borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
@@ -93,7 +111,7 @@ const styles = StyleSheet.create({
   filterLine: {
     width: 20,
     height: 2,
-    backgroundColor: "#171717",
+    backgroundColor: colors.text,
     borderRadius: 2,
   },
 });

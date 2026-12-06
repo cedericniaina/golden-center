@@ -1,15 +1,27 @@
-import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { colors } from "@/constants/theme";
+import { StyleSheet, Text, View } from "react-native";
 
+/**
+ * Badge
+ *
+ * Petit label arrondi utilisé pour mettre en avant un statut ou une information
+ * (catégorie, disponibilité, promotion...).
+ *
+ * Props:
+ * - label: string
+ *   Texte affiché dans le badge.
+ * - variant?: "gold" | "success" | "dark" | "neutral"
+ *   Variante de couleur. "gold" par défaut.
+ *
+ * Exemple d'utilisation:
+ * <Badge label="Nouveau" variant="success" />
+ */
 interface BadgeProps {
   label: string;
   variant?: "gold" | "success" | "dark" | "neutral";
 }
 
-export default function Badge({
-  label,
-  variant = "gold",
-}: BadgeProps) {
+export default function Badge({ label, variant = "gold" }: BadgeProps) {
   return (
     <View
       style={[
@@ -40,7 +52,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 20,
+    borderRadius: 5,
   },
 
   text: {
@@ -49,34 +61,34 @@ const styles = StyleSheet.create({
   },
 
   gold: {
-    backgroundColor: "#D8C36B",
+    backgroundColor: colors.gold,
   },
 
   goldText: {
-    color: "#171717",
+    color: colors.text,
   },
 
   success: {
-    backgroundColor: "#DDF4E4",
+    backgroundColor: colors.successSoft,
   },
 
   successText: {
-    color: "#237844",
+    color: colors.successText,
   },
 
   dark: {
-    backgroundColor: "#171717",
+    backgroundColor: colors.text,
   },
 
   darkText: {
-    color: "#FFFFFF",
+    color: colors.textOnDark,
   },
 
   neutral: {
-    backgroundColor: "#F2F2F2",
+    backgroundColor: colors.neutralSoft,
   },
 
   neutralText: {
-    color: "#333333",
+    color: colors.neutralText,
   },
 });

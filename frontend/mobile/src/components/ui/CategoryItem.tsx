@@ -1,3 +1,4 @@
+import { colors } from "@/constants/theme";
 import { StyleSheet, Text, View } from "react-native";
 
 /**
@@ -28,7 +29,15 @@ export default function CategoryItem({ icon, text }: Props) {
   return (
     <View style={[style.CategoryContainer, style.centered]}>
       {icon && <View style={[style.CategoryIcon]}>{icon}</View>}
-      {text && <Text style={[style.CategoryText]}>{text}</Text>}
+      {text && (
+        <Text
+          style={[style.CategoryText]}
+          ellipsizeMode="tail"
+          numberOfLines={1}
+        >
+          {text}
+        </Text>
+      )}
     </View>
   );
 }
@@ -42,26 +51,22 @@ const style = StyleSheet.create({
     alignItems: "center",
   },
   CategoryContainer: {
-    padding: 15,
+    padding: 10,
     borderRadius: 10,
-    // minWidth: 60,
-    // minHeight: 60,
     width: 80,
-    height: 70,
+    minHeight: 90,
+    gap: 4,
     borderWidth: 2,
-    borderColor: "#E9E2D4",
-    backgroundColor: "white",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   CategoryText: {
     textAlign: "center",
     fontWeight: "bold",
   },
   CategoryIcon: {
-    // display: "flex",
     justifyContent: "center",
-    // borderWidth: 1,
-
-    height: 37,
-    padding: "auto",
+    alignItems: "center",
+    minHeight: 37,
   },
 });

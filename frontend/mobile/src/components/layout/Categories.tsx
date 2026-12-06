@@ -39,7 +39,11 @@ export default function Categories({ data }: Props) {
     <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
       <View style={style.categoriesContainer}>
         {data.map((item, id) => (
-          <CategoryItem text={item.text} icon={item.icon}></CategoryItem>
+          <CategoryItem
+            key={`${item.text}-${id}`}
+            text={item.text}
+            icon={item.icon}
+          ></CategoryItem>
         ))}
       </View>
     </ScrollView>
