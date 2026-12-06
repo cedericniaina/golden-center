@@ -1,10 +1,5 @@
-import React, { useState } from "react";
-import {
-  View,
-  Text,
-  Pressable,
-  StyleSheet,
-} from "react-native";
+import { useState } from "react";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
 interface DropdownProps {
   options: string[];
@@ -34,12 +29,8 @@ export default function Dropdown({
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
       >
-        <Text style={styles.text}>
-          {selected || placeholder}
-        </Text>
-        <Text style={styles.arrow}>
-          {open ? "▲" : "▼"}
-        </Text>
+        <Text style={styles.text}>{selected || placeholder}</Text>
+        <Text style={styles.arrow}>{open ? "▲" : "▼"}</Text>
       </Pressable>
 
       {open && (
@@ -50,9 +41,7 @@ export default function Dropdown({
               style={styles.option}
               onPress={() => handleSelect(item)}
             >
-              <Text style={styles.text}>
-                {item}
-              </Text>
+              <Text style={styles.text}>{item}</Text>
             </Pressable>
           ))}
         </View>
